@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arreglo de Calzado | Reparación Artesanal y Responsable</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           ESTILOS GLOBALES (Paleta basada en el cartel)
+           ========================================================================== */
+        :root {
+            --bg-crema: #fdfaf4;
+            --marron-oscuro: #5c3d2e;
+            --marron-medio: #865c49;
+            --verde-check: #4e9f3d;
+            --whatsapp: #25D366;
+            --font-titulo: 'Fredoka', sans-serif;
+            --font-cuerpo: 'Quicksand', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-cuerpo);
+            background-color: var(--bg-crema);
+            color: var(--marron-oscuro);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           MENÚ DE NAVEGACIÓN
+           ========================================================================== */
+        .navbar {
+            background-color: #ffffff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(92, 61, 46, 0.05);
+        }
+
+        .navbar .logo {
+            font-family: var(--font-titulo);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--marron-oscuro);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--marron-medio);
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--marron-oscuro);
+        }
+
+        /* ==========================================================================
+           HERO SECTION (Inicio)
+           ========================================================================== */
+        .hero {
+            padding: 160px 5% 80px 5%;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .banner-title {
+            font-family: var(--font-titulo);
+            font-size: 3rem;
+            color: var(--marron-oscuro);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--marron-medio);
+            margin-bottom: 2.5rem;
+        }
+
+        .features-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid rgba(134, 92, 73, 0.1);
+        }
+
+        .badge-item .check-icon {
+            color: var(--verde-check);
+            font-size: 1.2rem;
+        }
+
+        /* ==========================================================================
+           QUIÉNES SOMOS
+           ========================================================================== */
+        .about {
+            padding: 80px 5%;
+            background-color: #ffffff;
+        }
+
+        .container-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .section-title {
+            font-family: var(--font-titulo);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            color: var(--marron-medio);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-placeholder-img {
+            background: linear-gradient(135deg, #efe3d3 0%, #dfcfb9 100%);
+            border-radius: 16px;
+            aspect-ratio: 4 / 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            font-weight: 600;
+            border: 2px dashed var(--marron-medio);
+        }
+
+        /* ==========================================================================
+           SERVICIOS
+           ========================================================================== */
+        .services {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .services-grid {
+            max-width: 1100px;
+            margin: 3rem auto 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: #ffffff;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(92, 61, 46, 0.03);
+            border: 1px solid rgba(134, 92, 73, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-titulo);
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-card p {
+            color: var(--marron-medio);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           CONTACTO / FOOTER
+           ========================================================================== */
+        .contact {
+            background-color: var(--marron-oscuro);
+            color: #ffffff;
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .contact-box h2 {
+            font-family: var(--font-titulo);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-box p {
+            color: #dfcfb9;
+            margin-bottom: 2rem;
+        }
+
+        .phone-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #ffffff;
+            color: var(--marron-oscuro);
+            text-decoration: none;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-titulo);
+            font-size: 1.6rem;
+            font-weight: 700;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .phone-btn:hover {
+            transform: scale(1.03);
+        }
+
+        .copyright {
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: #a88a7d;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+        }
+
+        /* ==========================================================================
+           BOTÓN FLOTANTE WHATSAPP
+           ========================================================================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            transition: transform 0.2s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE MÓVIL
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .banner-title {
+                font-size: 2.2rem;
+            }
+            .container-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .features-badges {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.75rem;
+            }
+            .badge-item {
+                width: 100%;
+                justify-content: center;
+            }
+            .phone-btn {
+                font-size: 1.25rem;
+                padding: 0.8rem 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">🛠️ Arreglo de Calzado</a>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Quiénes Somos</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="inicio" class="hero">
+            <h1 class="banner-title">Arreglo de Calzado</h1>
+            <p>Se cosen suelas de zapatillas y se pegan suelas <strong>a mano</strong>, con dedicación y buen trabajo.</p>
+            
+            <div class="features-badges">
+                <div class="badge-item">
+                    <span class="check-icon">✓</span> Reparaciones responsables
+                </div>
+                <div class="badge-item">
+                    <span class="check-icon">✓</span> Trabajo artesanal
+                </div>
+                <div class="badge-item">
+                    <span class="check-icon">✓</span> Precios accesibles
+                </div>
+            </div>
+        </section>
+
+        <section id="nosotros" class="about">
+            <div class="container-grid">
+                <div class="about-text">
+                    <h2 class="section-title">Nuestra Filosofía</h2>
+                    <p>En nuestro taller nos tomamos en serio cada par de zapatos. Creemos firmemente en darle una segunda vida a tu calzado favorito mediante procesos manuales minuciosos que garantizan durabilidad.</p>
+                    <p>Cada costura y pegado se realiza respetando la estructura original del calzado, combinando responsabilidad, técnicas artesanales tradicionales y presupuestos que cuidan tu bolsillo.</p>
+                </div>
+                 
+                     
+                       <img src="calzado_adolfo.jpeg" alt="Imagen de Taller" style="width: 400px; border-radius: 12px;">
+                    
+               
+            </div>
+        </section>
+
+        <section id="servicios" class="services">
+            <h2 class="section-title">¿Qué hacemos por tu calzado?</h2>
+            <p style="color: var(--marron-medio);">Especialistas en soluciones duraderas</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">🪡</span>
+                    <h3>Costura de Suelas</h3>
+                    <p>Cosido a mano reforzado especial para zapatillas de uso diario o deportivo. Evita desprendimientos futuros.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🧪</span>
+                    <h3>Pegado a Mano</h3>
+                    <p>Utilizamos adhesivos profesionales de alta flexibilidad y resistencia bajo presión manual minuciosa.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">✨</span>
+                    <h3>Restauración Artesanal</h3>
+                    <p>Evaluación y reparación responsable para extender el ciclo de vida de tus calzados preferidos.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacto" class="contact">
+        <div class="contact-box">
+            <h2>📞 379 507 2824</h2>
+            <p>❤️ ¡Consultá sin compromiso! ❤️</p>
+            
+            <a href="tel:+3795072824" class="phone-btn">
+                Llamar Ahora
+            </a>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Arreglo de Calzado. Trabajo 100% Artesanal y Responsable.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/3795072824?text=Hola!%20Quiero%20hacer%20una%20consulta%20por%20un%20arreglo%20de%20calzado." 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       title="Consultar por WhatsApp">
+        <svg viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.528 1.977 14.053.953 11.428.951 5.992.951 1.566 5.323 1.563 10.753c-.001 1.71.464 3.385 1.346 4.87l-.987 3.604 3.725-.977zm12.211-5.72c-.28-.14-1.654-.816-1.91-.908-.255-.093-.441-.14-.627.14-.186.281-.72 1.013-.883 1.202-.162.189-.325.213-.605.073-.28-.14-1.18-.435-2.247-1.387-.83-.74-1.39-1.653-1.553-1.934-.163-.28-.017-.432.123-.571.126-.125.281-.328.422-.492.14-.164.186-.281.28-.469.093-.188.047-.352-.023-.492-.07-.14-.627-1.513-.859-2.074-.227-.546-.456-.473-.627-.482-.162-.008-.349-.01-.535-.01-.186 0-.489.07-.745.352-.256.281-.977.955-.977 2.331s1.001 2.705 1.141 2.893c.14.188 1.972 3.011 4.777 4.223.667.288 1.189.46 1.595.59.67.213 1.279.183 1.761.111.537-.08 1.654-.676 1.887-1.33.232-.653.232-1.213.162-1.33-.07-.116-.255-.187-.535-.327z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
